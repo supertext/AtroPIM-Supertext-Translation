@@ -80,6 +80,7 @@ jobs:
           # AtroCore's password rule: upper-case letter, digit and special character.
           for v in DEMO_ADMIN_PASSWORD DEMO_EDITOR_PASSWORD; do
             value="E2e-$(openssl rand -hex 12)-9"
+            # nosemgrep: unsafe-add-mask-workflow-command -- a random value made for this run only, masked so it stays out of the log
             echo "::add-mask::$value"
             echo "$v=$value" >> "$GITHUB_ENV"
           done

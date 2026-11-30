@@ -1,7 +1,14 @@
 version: 2
+# AtroCore's packages come from AtroCore's own Composer repository (composer.json → repositories).
+# Dependabot's proxy only lets a job reach hosts that are declared here, even without credentials.
+registries:
+  atrocore:
+    type: composer-repository
+    url: https://packagist.atrocore.com
 updates:
   - package-ecosystem: "composer"
     directory: "/"
+    registries: ["atrocore"]
     # New versions wait a week before Dependabot proposes them (time for a bad release to be pulled).
     cooldown:
       default-days: 7

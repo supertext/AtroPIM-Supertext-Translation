@@ -4,6 +4,10 @@ All notable changes to Supertext Translation for AtroPIM.
 
 ## Unreleased
 
+### Changed
+
+- The demo and CI install AtroCore 2.7.10 instead of 2.7.7 (with AtroPIM 1.17.0).
+
 ### Security
 
 - The Supertext connection's *API URL* and *Review service URL* must use `https://` (`http://` only for `localhost` and `127.0.0.1`), so the API key is never sent unencrypted. New message in all four interface languages.

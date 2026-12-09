@@ -1,5 +1,7 @@
 # Supertext Translation for AtroPIM
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17895/badge)](https://www.bestpractices.dev/projects/17895)
+
 Translate AtroPIM products, and any other AtroCore record, into your other languages with **Supertext AI**: a **Translate with Supertext** button on the product and a mass action in the product list.
 
 ![Demo: an editor opens a product in English in AtroPIM, clicks Translate with Supertext, and the German, French and Italian names and descriptions are filled in](docs/images/demo.gif)
@@ -121,6 +123,8 @@ Supertext offers AI and professional translation plugins for these systems:
 ## Support
 
 Questions, problems or ideas? Use the [Supertext support form](https://integrations.supertext.com/en/support?platform=atropim): describe what happened and you get an answer by email, in your language. Requests are tracked as issues in this repository, without your name and email address. Developers are welcome to open issues and pull requests here directly. Security issues: see [SECURITY.md](SECURITY.md).
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

@@ -6,6 +6,7 @@ All notable changes to Supertext Translation for AtroPIM.
 
 ### Changed
 
+- Version reports and the ping answer name the plugin by its slug, `atropim-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `AtroPIM-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 - The demo and CI install AtroCore 2.7.10 instead of 2.7.7 (with AtroPIM 1.17.0).
 
 ### Security

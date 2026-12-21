@@ -35,6 +35,8 @@ final class Reporting
 {
     /** The GitHub repository name: the center reads the latest release from github.com/Supertext/<name>. */
     public const PLUGIN_NAME = 'AtroPIM-Supertext-Translation';
+    /** The plugin's slug for Supertext Plugin Health: its GitHub repository name in lower case (integrations-demo-assets → DEMOS.md). */
+    public const PLUGIN_SLUG = 'atropim-supertext-translation';
 
     /** The ping route below the site URL (app/Handlers/Supertext/PingHandler.php: /api + /supertext/ping). */
     public const PING_PATH = 'api/supertext/ping';
@@ -91,7 +93,7 @@ final class Reporting
         $reporter = new InstallationReporter(
             enabled: $enabled && $siteUrl !== '',
             siteUrl: $siteUrl,
-            pluginName: self::PLUGIN_NAME,
+            pluginName: self::PLUGIN_SLUG,
             pluginVersion: $pluginVersion,
             systemName: $systemName,
             keyChecker: new CallableKeyChecker(
@@ -131,7 +133,7 @@ final class Reporting
     /** The answer of GET /api/supertext/ping (status, headers and body exactly as Plugin Health builds them). */
     public static function ping(?string $challenge, ?bool $setting): PingResponse
     {
-        return InstallationReporter::pingResponse($challenge, self::PLUGIN_NAME, InstallationReporter::reportsEnabled($setting));
+        return InstallationReporter::pingResponse($challenge, self::PLUGIN_SLUG, InstallationReporter::reportsEnabled($setting));
     }
 
     public function isEnabled(): bool

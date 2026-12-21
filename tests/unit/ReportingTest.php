@@ -102,7 +102,7 @@ final class ReportingTest extends TestCase
         $report = $this->reports()[0];
         self::assertSame('installed', $report['event']);
         self::assertSame('https://pim.example.ch', $report['site_url']);
-        self::assertSame(['name' => 'AtroPIM-Supertext-Translation', 'version' => '1.2.0'], $report['plugin']);
+        self::assertSame(['name' => 'atropim-supertext-translation', 'version' => '1.2.0'], $report['plugin']);
         self::assertSame(['name' => 'AtroPIM', 'version' => '1.16.10'], $report['system']);
         self::assertSame('PHP', $report['runtime']['name']);
         self::assertSame(Supertext::SDK_VERSION, $report['sdk_version']);
@@ -279,7 +279,7 @@ final class ReportingTest extends TestCase
         $ok = Reporting::ping('abcdefghijklmnop_-12', null);
         self::assertSame(200, $ok->status);
         self::assertSame(['Content-Type' => 'application/json', 'Cache-Control' => 'no-store'], $ok->headers);
-        self::assertSame('{"ok":true,"plugin":"AtroPIM-Supertext-Translation","challenge":"abcdefghijklmnop_-12"}', $ok->body);
+        self::assertSame('{"ok":true,"plugin":"atropim-supertext-translation","challenge":"abcdefghijklmnop_-12"}', $ok->body);
 
         self::assertSame(400, Reporting::ping('short', true)->status);
         self::assertSame(400, Reporting::ping('<script>alert(1)</script>xxxxxxxx', true)->status);

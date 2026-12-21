@@ -49,7 +49,7 @@ reports = json.loads(sys.argv[2])
 events = [r['event'] for r in reports]
 assert 'installed' in events and events[-1] == 'check', events
 r = reports[-1]
-assert r['plugin']['name'] == 'AtroPIM-Supertext-Translation', r
+assert r['plugin']['name'] == 'atropim-supertext-translation', r
 assert r['system']['name'] == 'AtroPIM' and r['system'].get('version'), r
 assert r['site_url'] == 'http://127.0.0.1:' + sys.argv[1], r
 assert r['callback']['url'] == r['site_url'] + '/api/supertext/ping', r
@@ -92,7 +92,7 @@ grep -qF 'de_CH → de-CH · translation review' <<< "$(console supertext check)
 test "$(patch '{"supertextReviewDeCh":false}')" = 200
 
 # The public ping endpoint (no login): the challenge echoed, nothing else.
-test "$(curl -s "http://127.0.0.1:$PORT/api/supertext/ping?challenge=ci-challenge-0123456789")" = '{"ok":true,"plugin":"AtroPIM-Supertext-Translation","challenge":"ci-challenge-0123456789"}'
+test "$(curl -s "http://127.0.0.1:$PORT/api/supertext/ping?challenge=ci-challenge-0123456789")" = '{"ok":true,"plugin":"atropim-supertext-translation","challenge":"ci-challenge-0123456789"}'
 test "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PORT/api/supertext/ping?challenge=short")" = 400
 grep -qi '^cache-control: no-store' <<< "$(curl -s -D - -o /dev/null "http://127.0.0.1:$PORT/api/supertext/ping?challenge=ci-challenge-0123456789")"
 praline=$(sql "select id from product where number = 'praline-box-16'")

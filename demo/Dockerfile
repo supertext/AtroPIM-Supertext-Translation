@@ -1,13 +1,13 @@
 # Supertext Translation for AtroPIM: public demo (Railway). Build context = repository root:
 #   docker build -f demo/Dockerfile -t supertext-atropim-demo .
-# One container runs Apache with AtroPIM (AtroCore 2.4 + PIM 1.16) and AtroCore's job runner.
+# One container runs Apache with AtroPIM (AtroCore 2.7 + PIM 1.17) and AtroCore's job runner.
 # MySQL 8.4 is a separate service; data/ and upload/ live on a volume at /data (demo/.env.example).
 #
 # Stages are ordered so that a change to the module only repeats the last stage, not the
 # Composer install of AtroPIM.
 
-# --- PHP 8.4 with AtroCore's extensions ----------------------------------------------------
-FROM mirror.gcr.io/library/php:8.4-apache-bookworm@sha256:4920870fe522bc33b79781364545992d5a2c7f2a80ae06ff3ac657c486f2b8fb AS php
+# --- PHP 8.5 with AtroCore's extensions ----------------------------------------------------
+FROM mirror.gcr.io/library/php:8.5-apache-bookworm@sha256:064db5d626d35853eb910647cc0dfd9baa94ea19420afab8664d7951711ab877 AS php
 ADD --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/releases/download/2.13.4/install-php-extensions /usr/local/bin/
 RUN install-php-extensions exif ftp gd imagick intl opcache pdo_mysql sockets zip \
  && apt-get update && apt-get install -y --no-install-recommends git unzip \

@@ -7,7 +7,9 @@ All notable changes to Supertext Translation for AtroPIM.
 ### Changed
 
 - Version reports and the ping answer name the plugin by its slug, `atropim-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `AtroPIM-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
-- The demo and CI install AtroCore 2.7.10 instead of 2.7.7 (with AtroPIM 1.17.0).
+- The demo and CI install AtroCore 2.7.13 instead of 2.7.7 (with AtroPIM 1.17.0), and the demo runs on PHP 8.5 instead of 8.4 (the imagick extension builds there; PHP 8.6 still waits for imagick and AtroCore).
+- Supertext SDK 0.7.0 → 0.8.3. *Import translation* (HTML) now accepts a link or image address that is exactly the same as in the current source instead of refusing the segment as invalid markup. The copy also carries the SDK's API v2 classes, which the module doesn't use.
+- The security scan uses Semgrep 1.190.0 (was 1.189.0); the docs screenshots and the end-to-end test use Playwright 1.66.1.
 
 ### Security
 

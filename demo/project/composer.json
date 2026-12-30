@@ -7,8 +7,8 @@
     {"type": "composer", "url": "https://packagist.atrocore.com/packages.json?id=supertext-demo"}
   ],
   "require": {
-    "atrocore/core": "2.7.13",
-    "atrocore/pim": "1.17.0"
+    "atrocore/core": "2.7.15",
+    "atrocore/pim": "1.17.1"
   },
   "config": {
     "allow-plugins": true,
